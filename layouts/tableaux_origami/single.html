@@ -272,7 +272,7 @@
 						fbq('track', 'AddToCart', {
 						content_id: stripeProduct,
 						content_nom: nom,
-						content_type: categorie,
+						content_type: 'product',
 						value: prix,
 						currency: monnaie
 					});
@@ -321,7 +321,7 @@
 
 				trackViewContent({
 						content_ids: [stripeProduct],
-						content_type: "{{ .Params.categorie }}",
+						content_type: 'product',
 						content_nom: "{{ .Title }}",
 						value: stockPrixStripe / 100,
 						currency: (monnaieStripe || 'EUR').toUpperCase()

@@ -453,7 +453,7 @@ window.addEventListener("DOMContentLoaded", () => {
 						fbq('track', 'AddToCart', {
 						content_id: panier[index].stripeProduct,
 						content_nom: panier[index].nom,
-						content_type: panier[index].categorie,
+						content_type: 'product',
 						number: delta,
 						value: panier[index].prix,
 						currency: panier[index].monnaie
@@ -489,7 +489,7 @@ window.addEventListener("DOMContentLoaded", () => {
 						fbq('track', 'AddToCart', {
 						content_id: panier[index].stripeProduct,
 						content_nom: panier[index].nom,
-						content_type: panier[index].categorie,
+						content_type: 'product',
 						number: -panier[index].quantite,
 						value: panier[index].prix,
 						currency: panier[index].monnaie

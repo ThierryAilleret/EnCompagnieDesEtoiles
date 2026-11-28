@@ -12,7 +12,7 @@ theme = "PaperMod"
 getenv = ['^STRIPE_', '^HUGO_', '^CI$']
 
 [params.meta]
-pixel_id = "853229717470549"
+pixel_id = "1364415475158266"
 
 [functions]
   node_bundler = "esbuild"

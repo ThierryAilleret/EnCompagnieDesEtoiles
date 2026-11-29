@@ -23,10 +23,10 @@ exports.handler = async (event) => {
   const session = stripeEvent.data.object;
   const m = session.invoice_creation.invoice_data.metadata ?? {};	
 
-	// console.log(
-		// "Session Stripe",
-		// JSON.stringify(session, null, 2)
-	// );
+	console.log(
+		"Session Stripe",
+		JSON.stringify(session, null, 2)
+	);
 	
   const payload = {
     data: [{
@@ -41,6 +41,7 @@ exports.handler = async (event) => {
       custom_data: {
         value: (session.amount_total ?? 0) / 100,
         currency: (session.currency ?? 'eur').toUpperCase(),
+				content_type: 'product',
         order_id: session.id
       }
     }]

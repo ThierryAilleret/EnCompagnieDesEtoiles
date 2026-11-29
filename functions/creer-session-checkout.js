@@ -10,7 +10,7 @@ exports.handler = async (event) => {
   const isAllowedOrigin =
     allowedOrigins.includes(origin) ||
     origin.startsWith("https://deploy-preview") ||
-    origin.startsWith("https://refonte--encompagniedesetoiles");
+    origin.startsWith("https://test--encompagniedesetoiles");
 
   // --- Préflight CORS ---
   if (event.httpMethod === "OPTIONS") {

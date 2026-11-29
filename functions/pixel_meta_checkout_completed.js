@@ -21,13 +21,13 @@ exports.handler = async (event) => {
     return { statusCode: 200, body: 'ignored' };
 
   const session = stripeEvent.data.object;
-	const lignes = await stripe.checkout.sessions.listLineItems(session.id, {
-		limit: 100
-	});
+	// const lignes = await stripe.checkout.sessions.listLineItems(session.id, {
+		// limit: 100
+	// });
 
-	const content_ids = lignes.data
-		.filter(li => li.price?.id?.startsWith("price_")) // ignore les frais de port
-		.map(li => li.price.id);
+	// const content_ids = lignes.data
+		// .filter(li => li.price?.id?.startsWith("price_")) // ignore les frais de port
+		// .map(li => li.price.id);
   const m = session.invoice_creation.invoice_data.metadata ?? {};	
 
 	console.log(
@@ -49,7 +49,7 @@ exports.handler = async (event) => {
         value: (session.amount_total ?? 0) / 100,
         currency: (session.currency ?? 'eur').toUpperCase(),
 				content_type: 'product',
-				content_ids,
+				content_ids: 'price_123456',
         order_id: session.id
       }
     }]

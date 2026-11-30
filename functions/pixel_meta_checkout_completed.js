@@ -21,13 +21,7 @@ exports.handler = async (event) => {
     return { statusCode: 200, body: 'ignored' };
 
   const session = stripeEvent.data.object;
-	// const lignes = await stripe.checkout.sessions.listLineItems(session.id, {
-		// limit: 100
-	// });
 
-	// const content_ids = lignes.data
-		// .filter(li => li.price?.id?.startsWith("price_")) // ignore les frais de port
-		// .map(li => li.price.id);
   const m = session.invoice_creation.invoice_data.metadata ?? {};	
 
 	console.log(
@@ -56,30 +50,25 @@ exports.handler = async (event) => {
   };
 
 
-	console.log(
-		"PAYLOAD AVANT ENVOI",
-		JSON.stringify(payload, null, 2)
-	);
-	console.log(
-		"META_PIXEL_ID",
-		process.env.META_PIXEL_ID
-	);
-		console.log(
-		"META_CAPI_TOKEN",
-		process.env.META_CAPI_TOKEN
-	);
+	// console.log(
+		// "PAYLOAD AVANT ENVOI",
+		// JSON.stringify(payload, null, 2)
+	// );
 
+// Pour des tests il faut ajouter le test_event_code
+  // const res = await fetch(
+    // `https://graph.facebook.com/v21.0/${process.env.META_PIXEL_ID}/events?access_token=${process.env.META_CAPI_TOKEN}&test_event_code=TEST17032`,
+    // { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
   const res = await fetch(
-    `https://graph.facebook.com/v21.0/${process.env.META_PIXEL_ID}/events?access_token=${process.env.META_CAPI_TOKEN}&test_event_code=TEST17032`,
+    `https://graph.facebook.com/v21.0/${process.env.META_PIXEL_ID}/events?access_token=${process.env.META_CAPI_TOKEN}`,
     { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
 
-  //return { statusCode: 200, body: JSON.stringify(res.ok ? 'sent' : await res.text()) };
 
 	const responseText = await res.text();
 
-	console.log("META STATUS =", res.status);
-	console.log("META RESPONSE =", responseText);
-	console.log("META PAYLOAD =", JSON.stringify(payload));
+	// console.log("META STATUS =", res.status);
+	// console.log("META RESPONSE =", responseText);
+	// console.log("META PAYLOAD =", JSON.stringify(payload));
 
 	return {
 		statusCode: 200,

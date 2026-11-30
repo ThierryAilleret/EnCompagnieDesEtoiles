@@ -146,7 +146,7 @@ exports.handler = async (event) => {
 						"10_pointRelais": client.pointRelais || "",
 						"11_pointRelaisId": client.pointRelaisId || "",
 						"12_message": client.message || "",
-						"96_content_ids": panier.map(item => item.stripeProduct) || "",
+						"96_content_ids": m[panier.map(item => item.stripeProduct)] || "",
 						"97_num_items": panier.reduce((s, item) => s + item.quantite, 0),
 						"98_cookie_meta_fbp": fbp || "",
 						"99_cookie_meta_fbc": fbc || ""

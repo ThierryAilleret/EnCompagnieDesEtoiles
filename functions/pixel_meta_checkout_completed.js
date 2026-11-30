@@ -61,6 +61,14 @@ exports.handler = async (event) => {
 		"PAYLOAD AVANT ENVOI",
 		JSON.stringify(payload, null, 2)
 	);
+	console.log(
+		"META_PIXEL_ID",
+		process.env.META_PIXEL_ID
+	);
+		console.log(
+		"META_CAPI_TOKEN",
+		process.env.META_CAPI_TOKEN
+	);
 
   const res = await fetch(
     `https://graph.facebook.com/v21.0/${process.env.META_PIXEL_ID}/events?access_token=${process.env.META_CAPI_TOKEN}`,

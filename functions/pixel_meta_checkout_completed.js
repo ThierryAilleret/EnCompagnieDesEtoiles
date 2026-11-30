@@ -50,7 +50,7 @@ exports.handler = async (event) => {
         currency: (session.currency ?? 'eur').toUpperCase(),
 				content_ids: m["96_content_ids"] ? JSON.parse(m["96_content_ids"]) : undefined,
 				content_type: 'product',
-				num_items: m["97_num_items"]
+				num_items: parseInt(m["97_num_items"], 10) || 0,
       }
     }]
   };
@@ -70,7 +70,7 @@ exports.handler = async (event) => {
 	);
 
   const res = await fetch(
-    `https://graph.facebook.com/v21.0/${process.env.META_PIXEL_ID}/events?access_token=${process.env.META_CAPI_TOKEN}`,
+    `https://graph.facebook.com/v21.0/${process.env.META_PIXEL_ID}/events?access_token=${process.env.META_CAPI_TOKEN}&test_event_code=TEST17032`,
     { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
 
   //return { statusCode: 200, body: JSON.stringify(res.ok ? 'sent' : await res.text()) };

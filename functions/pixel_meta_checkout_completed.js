@@ -48,10 +48,9 @@ exports.handler = async (event) => {
       custom_data: {
         value: (session.amount_total ?? 0) / 100,
         currency: (session.currency ?? 'eur').toUpperCase(),
+				content_ids: m["96_content_ids"] ? JSON.parse(m["96_content_ids"]) : undefined,
 				content_type: 'product',
-				content_ids: m["96_content_ids"],
-				num_items: m["97_num_items"],
-        order_id: session.id
+				num_items: m["97_num_items"]
       }
     }]
   };

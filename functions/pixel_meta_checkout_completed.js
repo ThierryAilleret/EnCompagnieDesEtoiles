@@ -49,7 +49,8 @@ exports.handler = async (event) => {
         value: (session.amount_total ?? 0) / 100,
         currency: (session.currency ?? 'eur').toUpperCase(),
 				content_type: 'product',
-				content_ids: 'price_123456', // à modifier pour mettre le vrai.
+				content_ids: m["96_content_ids"],
+				num_items: m["97_num_items"],
         order_id: session.id
       }
     }]
